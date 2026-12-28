@@ -54,3 +54,4 @@ dialog{max-width:580px;width:calc(100% - 32px);max-height:85vh;border-radius:20p
 @media(max-width:900px){.nav-links{gap:14px}.skill-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.skill-grid,.credential-grid{grid-template-columns:1fr}.learning-panel{grid-template-columns:1fr;gap:15px;padding:18px}.hackathon-caption{display:none}}
 @media(max-width:500px){.availability{font-size:9px}.role{line-height:1.35}.filter-row{flex-wrap:wrap}.credential-card{padding:16px}.project-highlights b{font-size:14px}}
+.skill-logo{width:24px;height:24px;min-height:24px;object-fit:contain;display:block;flex:none;letter-spacing:normal;color:var(--purple)}

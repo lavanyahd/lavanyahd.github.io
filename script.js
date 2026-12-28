@@ -66,17 +66,45 @@ $('#close').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close();});
 
 const skills=[
-  {symbol:'☁',name:'Cloud & Deployment',tools:[['AWS','AWS (practical exposure)'],['Dk','Docker'],['K8s','Kubernetes (familiarity)'],['WA','Well-Architected (awareness)'],['V','Vercel'],['HF','Hugging Face Spaces']]},
-  {symbol:'↻',name:'Software Delivery',tools:[['Git','Git / GitHub'],['CI','CI/CD'],['GA','GitHub Actions'],['Jn','Jenkins'],['API','REST APIs'],['Se','Selenium'],['DBG','Debugging'],['↗','Troubleshooting'],['SD','SDLC']]},
-  {symbol:'</>',name:'Programming & Automation',tools:[['Py','Python'],['SQL','SQL'],['JS','JavaScript'],['Jv','Java'],['C','C'],['C++','C++'],['C#','C#'],['Sc','Scripting'],['↻','Workflow automation']]},
-  {symbol:'✳',name:'AI-assisted Engineering',tools:[['CP','GitHub Copilot'],['Ki','AWS Kiro'],['Ag','Agentic AI'],['LLM','LLM workflows'],['MCP','Model Context Protocol'],['RAG','RAG'],['Gm','Gemini API'],['ML','Model evaluation'],['CLIP','Computer vision']]},
-  {symbol:'▣',name:'Applications & Data',tools:[['API','FastAPI'],['Fl','Flask'],['Dj','Django'],['Node','Node.js'],['EX','Express.js'],['⚛','React'],['My','MySQL'],['PG','PostgreSQL'],['Mg','MongoDB'],['SL','SQLite'],['Ch','ChromaDB'],['pd','pandas'],['np','NumPy']]},
-  {symbol:'◈',name:'Security & Reliability',tools:[['CEH','Cybersecurity'],['CHFI','Digital forensics'],['✓','Data validation'],['!','Exception handling'],['LOG','Audit logging'],['HITL','Human-in-the-loop']]}
+  {symbol:'☁',name:'Cloud & Deployment',tools:[['amazonwebservices','AWS (practical exposure)',true],['docker','Docker',true],['kubernetes','Kubernetes (familiarity)',true],['layers','Well-Architected (awareness)'],['vercel','Vercel',true],['huggingface','Hugging Face Spaces',true]]},
+  {symbol:'↻',name:'Software Delivery',tools:[['git','Git / GitHub',true],['githubactions','CI/CD',true],['githubactions','GitHub Actions',true],['jenkins','Jenkins',true],['link','REST APIs'],['selenium','Selenium',true],['bug','Debugging'],['wrench','Troubleshooting'],['workflow','SDLC']]},
+  {symbol:'</>',name:'Programming & Automation',tools:[['python','Python',true],['database','SQL'],['javascript','JavaScript',true],['openjdk','Java',true],['c','C',true],['cplusplus','C++',true],['csharp','C#',true],['code','Scripting'],['workflow','Workflow automation']]},
+  {symbol:'✳',name:'AI-assisted Engineering',tools:[['githubcopilot','GitHub Copilot',true],['sparkles','AWS Kiro'],['sparkles','Agentic AI'],['brain','LLM workflows'],['network','Model Context Protocol'],['database','RAG'],['googlegemini','Gemini API',true],['chart','Model evaluation'],['eye','Computer vision']]},
+  {symbol:'▣',name:'Applications & Data',tools:[['fastapi','FastAPI',true],['flask','Flask',true],['django','Django',true],['nodedotjs','Node.js',true],['express','Express.js',true],['react','React',true],['mysql','MySQL',true],['postgresql','PostgreSQL',true],['mongodb','MongoDB',true],['sqlite','SQLite',true],['database','ChromaDB'],['pandas','pandas',true],['numpy','NumPy',true]]},
+  {symbol:'◈',name:'Security & Reliability',tools:[['shield','Cybersecurity'],['search','Digital forensics'],['check','Data validation'],['alert','Exception handling'],['clipboard','Audit logging'],['person','Human-in-the-loop']]}
 ];
+const skillPictograms={
+  layers:'M12 3 3 8l9 5 9-5-9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5',
+  link:'M10 13a5 5 0 0 0 7.1 0l3-3A5 5 0 0 0 13 3l-1.7 1.7m2.7 6.3a5 5 0 0 0-7.1 0l-3 3A5 5 0 0 0 11 21l1.7-1.7',
+  bug:'M8 9h8m-7 0V7a3 3 0 0 1 6 0v2m-9 3H4m16 0h-4M7 16H4m16 0h-4m-4-7v9a4 4 0 0 1-8 0v-9',
+  wrench:'M14 7a5 5 0 0 0-6.6 6.6L3 18l3 3 4.4-4.4A5 5 0 0 0 17 10l-3 3-3-3 3-3Z',
+  workflow:'M6 4v5m0 6v5m12-16v5m0 6v5m-12-8h12',
+  database:'M4 5c0-1.1 3.6-2 8-2s8 .9 8 2-3.6 2-8 2-8-.9-8-2Zm0 0v14c0 1.1 3.6 2 8 2s8-.9 8-2V5M4 12c0 1.1 3.6 2 8 2s8-.9 8-2',
+  code:'m8 8-4 4 4 4m8-8 4 4-4 4m-2-11-4 14',
+  sparkles:'m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Zm6 11 .8 2.2L21 17l-2.2.8L18 20l-.8-2.2L15 17l2.2-.8L18 14Z',
+  brain:'M9 5a3 3 0 0 0-5 2.2A3.5 3.5 0 0 0 4 14a3 3 0 0 0 5 3V5Zm6 0a3 3 0 0 1 5 2.2A3.5 3.5 0 0 1 20 14a3 3 0 0 1-5 3V5ZM9 9h3m3 5h-3m0-9v14',
+  network:'M12 8V4m0 16v-4m-4-4H4m16 0h-4M7 7l2 2m6 6 2 2m0-10-2 2m-6 6-2 2',
+  chart:'M4 19V5m0 14h16m-12-4 4-4 3 2 5-6',
+  eye:'M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Zm7-1a3 3 0 1 0 6 0 3 3 0 0 0-6 0Z',
+  shield:'M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Zm-3-11 2 2 4-4',
+  search:'M11 19a8 8 0 1 1 0-16 8 8 0 0 1 0 16Zm6-2 4 4',
+  check:'m5 12 4 4L19 6',
+  alert:'M12 9v4m0 4h.01M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z',
+  clipboard:'M9 5H5v16h14V5h-4M9 3h6v4H9zM8 12h8m-8 4h8',
+  person:'M20 21a8 8 0 0 0-16 0m8-10a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z'
+};
+const skillBrandUrls={
+  amazonwebservices:'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original.svg',
+  csharp:'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/csharp/csharp-original.svg'
+};
+function skillIcon(icon,brand){
+  if(brand)return '<img class="skill-logo" src="'+(skillBrandUrls[icon]||'https://cdn.simpleicons.org/'+icon)+'" alt="" loading="lazy" decoding="async">';
+  return '<svg class="skill-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+skillPictograms[icon]+'"/></svg>';
+}
 skills.forEach(s=>{
   const card=document.createElement('article');
   card.className='skill-card';
-  card.innerHTML='<div class="skill-header"><span class="stat-icon" aria-hidden="true">'+s.symbol.replace('<','&lt;')+'</span><h3>'+s.name+'</h3></div><div class="skill-tiles">'+s.tools.map(([logo,name])=>'<div class="skill-tile"><span class="skill-logo" aria-hidden="true">'+logo+'</span><span>'+name+'</span></div>').join('')+'</div>';
+  card.innerHTML='<div class="skill-header"><span class="stat-icon" aria-hidden="true">'+s.symbol.replace('<','&lt;')+'</span><h3>'+s.name+'</h3></div><div class="skill-tiles">'+s.tools.map(([icon,name,brand])=>'<div class="skill-tile">'+skillIcon(icon,brand)+'<span>'+name+'</span></div>').join('')+'</div>';
   $('#skill-grid').append(card);
 });
 const theme=$('#theme');
